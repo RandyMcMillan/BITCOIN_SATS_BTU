@@ -97,3 +97,17 @@ SATS_PER_BARREL = ceil(USD_PER_BARREL * 100000000 / BTCUSDCLOSE)
 SAT_PER_BTU     = (SATS_PER_BARREL/BTU_PER_BARREL)
 plot(SAT_PER_BTU,title="SAT/BTU", color=white)
 ```
+
+## Rust implementation
+
+The CLI accepts the BTC/USD price and the crude-oil price in USD per barrel:
+
+```sh
+cargo run -- 100000 60
+```
+
+Run the unit tests with:
+
+```sh
+cargo test
+```
