@@ -1,0 +1,5 @@
+name = "bitcoin_sats_btu_proofs"
+defaultTargets = ["BitcoinSatsBtu"]
+
+[[lean_lib]]
+name = "BitcoinSatsBtu"

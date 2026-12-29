@@ -91,9 +91,34 @@ SATS_PER_USD   = ceil(100000000/BTCUSDCLOSE)
 
 // SANITY CHECKS
 USD_PER_BARREL  = USOILCLOSE
-SATS_PER_BARREL = ceil((USD_PER_BARREL/SATS_PER_USD)*100000000)
+SATS_PER_BARREL = ceil(USD_PER_BARREL * 100000000 / BTCUSDCLOSE)
 //plot(SATS_PER_BARREL,title="SATS/USOIL", color=green)
 
 SAT_PER_BTU     = (SATS_PER_BARREL/BTU_PER_BARREL)
 plot(SAT_PER_BTU,title="SAT/BTU", color=white)
+```
+
+## Rust implementation
+
+The CLI accepts the BTC/USD price and the crude-oil price in USD per barrel:
+
+```sh
+cargo run -- 100000 60
+```
+
+Run the unit tests with:
+
+```sh
+cargo test
+```
+
+## Lean proofs
+
+The dependency-free Lean 4 specification uses exact rational arithmetic. It proves the conversion identity, ceiling bounds, positivity, and the regression examples. It does not claim equivalence with Rust `f64` arithmetic.
+
+Build the proofs with:
+
+```sh
+cd lean
+lake build
 ```

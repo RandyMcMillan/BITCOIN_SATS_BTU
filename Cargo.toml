@@ -1,0 +1,7 @@
+[package]
+name = "bitcoin-sats-btu"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.56"
+description = "Convert Bitcoin and crude-oil prices to satoshis per Btu"
+license = "Apache-2.0"
