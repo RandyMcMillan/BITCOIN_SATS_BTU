@@ -111,3 +111,14 @@ Run the unit tests with:
 ```sh
 cargo test
 ```
+
+## Lean proofs
+
+The dependency-free Lean 4 specification uses exact rational arithmetic. It proves the conversion identity, ceiling bounds, positivity, and the regression examples. It does not claim equivalence with Rust `f64` arithmetic.
+
+Build the proofs with:
+
+```sh
+cd lean
+lake build
+```
